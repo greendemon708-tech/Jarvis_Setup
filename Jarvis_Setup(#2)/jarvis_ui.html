@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>J.A.R.V.I.S.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap');
+:root{--b:#00d4ff;--g:#39ff14;--bg:#000d1a;--panel:rgba(0,25,50,.88)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--b);font-family:'Share Tech Mono',monospace;height:100vh;overflow:hidden}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.04)1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04)1px,transparent 1px);background-size:60px 60px;animation:drift 20s linear infinite}
+@keyframes drift{to{background-position:60px 60px}}
+.scan{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07)2px,rgba(0,0,0,.07)4px);pointer-events:none;z-index:999}
+/* Header */
+.hdr{position:fixed;top:0;left:0;right:0;padding:20px 40px 14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:20;border-bottom:1px solid rgba(0,212,255,.18);background:linear-gradient(180deg,rgba(0,8,18,.92)0%,transparent 100%)}
+.logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:26px;letter-spacing:8px;text-shadow:0 0 24px var(--b);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 20px var(--b)}50%{text-shadow:0 0 40px var(--b),0 0 80px rgba(0,212,255,.45)}}
+.logo-sub{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:4px;color:rgba(0,212,255,.5);margin-top:4px}
+#clock{font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:4px}
+#dateline{font-size:10px;letter-spacing:2px;color:rgba(0,212,255,.6);margin-top:3px;text-align:right;font-family:'Rajdhani',sans-serif}
+/* Arc Reactor */
+.arc{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;z-index:10}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--b);top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 18px var(--b);animation:rpulse 3s ease-in-out infinite}
+.ring:nth-child(1){width:200px;height:200px;animation-delay:0s}
+.ring:nth-child(2){width:160px;height:160px;animation-delay:.3s;border-style:dashed;opacity:.7}
+.ring:nth-child(3){width:120px;height:120px;animation-delay:.6s}
+@keyframes rpulse{0%,100%{box-shadow:0 0 18px var(--b)}50%{box-shadow:0 0 40px var(--b),0 0 80px rgba(0,212,255,.35)}}
+.spin-cw{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-top:1px solid rgba(0,212,255,.5);border-radius:50%;animation:cw 8s linear infinite}
+.spin-ccw{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:140px;height:140px;border-bottom:1px solid rgba(0,212,255,.4);border-radius:50%;animation:ccw 5s linear infinite}
+@keyframes cw{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ccw{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#00f0ff 0%,#0077cc 50%,#001133 100%);box-shadow:0 0 30px #00d4ff,0 0 60px rgba(0,212,255,.5);animation:breathe 2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+/* Panels */
+.panel{position:fixed;background:var(--panel);border:1px solid rgba(0,212,255,.22);padding:14px 18px;backdrop-filter:blur(10px);z-index:15}
+.panel::before{content:'';position:absolute;top:-1px;left:-1px;width:10px;height:10px;border-top:2px solid var(--b);border-left:2px solid var(--b)}
+.panel::after{content:'';position:absolute;bottom:-1px;right:-1px;width:10px;height:10px;border-bottom:2px solid var(--b);border-right:2px solid var(--b)}
+.pt{font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:3px;color:rgba(0,212,255,.55);margin-bottom:9px}
+.pl{left:28px;top:105px;width:210px}
+.pr{right:28px;top:105px;width:230px}
+.pb{bottom:26px;left:50%;transform:translateX(-50%);width:680px;min-height:110px;text-align:center}
+/* Status rows */
+.sr{display:flex;justify-content:space-between;margin:5px 0;font-size:10px;font-family:'Rajdhani',sans-serif;letter-spacing:1px}
+.sl{color:rgba(0,212,255,.5)}.sv{color:var(--b)}.sok{color:var(--g)}
+.bar{height:3px;background:rgba(0,212,255,.1);border-radius:2px;margin:3px 0 7px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,var(--b),#00f0ff);box-shadow:0 0 6px var(--b);animation:bpulse 2s ease-in-out infinite}
+@keyframes bpulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* Gestures */
+.gr{display:flex;gap:9px;align-items:center;margin:6px 0;font-family:'Rajdhani',sans-serif;font-size:11px}
+.gi{font-size:15px;min-width:22px;text-align:center}
+.ga{color:rgba(0,212,255,.55);font-size:9px}
+/* Response area */
+#state{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:3px;color:rgba(0,212,255,.65);margin-bottom:8px}
+#resp{font-family:'Rajdhani',sans-serif;font-size:17px;line-height:1.6;color:#c8e8f8;letter-spacing:.8px;min-height:55px}
+.cur{display:inline-block;width:2px;height:16px;background:var(--b);margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.wave{display:flex;align-items:center;justify-content:center;gap:3px;height:36px;margin:8px 0;opacity:0;transition:opacity .3s}
+.wave.on{opacity:1}
+.wb{width:3px;background:var(--b);border-radius:2px;box-shadow:0 0 5px var(--b)}
+.wb:nth-child(1){animation:wv .8s ease-in-out infinite 0s}
+.wb:nth-child(2){animation:wv .8s ease-in-out infinite .1s}
+.wb:nth-child(3){animation:wv .8s ease-in-out infinite .2s}
+.wb:nth-child(4){animation:wv .8s ease-in-out infinite .3s}
+.wb:nth-child(5){animation:wv .8s ease-in-out infinite .2s}
+.wb:nth-child(6){animation:wv .8s ease-in-out infinite .1s}
+.wb:nth-child(7){animation:wv .8s ease-in-out infinite 0s}
+.wb:nth-child(8){animation:wv .8s ease-in-out infinite .15s}
+.wb:nth-child(9){animation:wv .8s ease-in-out infinite .25s}
+@keyframes wv{0%,100%{height:5px}50%{height:28px}}
+.dots{display:none;justify-content:center;gap:7px;margin:8px 0}
+.dots.on{display:flex}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--b);animation:db 1.2s ease-in-out infinite;box-shadow:0 0 7px var(--b)}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes db{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1.2);opacity:1}}
+#uptime{color:var(--b)}
+/* Boot overlay */
+#boot{position:fixed;inset:0;background:#000;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s}
+#boot.gone{opacity:0;pointer-events:none}
+.blogo{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:900;letter-spacing:12px;color:var(--b);text-shadow:0 0 40px var(--b);margin-bottom:32px}
+#btext{font-size:12px;color:var(--b);max-width:440px;line-height:1.9;text-align:left}
+</style>
+</head>
+<body>
+<div id="boot">
+  <div class="blogo">J.A.R.V.I.S.</div>
+  <div id="btext"></div>
+</div>
+<div class="grid"></div>
+<div class="scan"></div>
+
+<div class="hdr">
+  <div>
+    <div class="logo">J.A.R.V.I.S.</div>
+    <div class="logo-sub">JUST A RATHER VERY INTELLIGENT SYSTEM · STARK INDUSTRIES</div>
+  </div>
+  <div>
+    <div id="clock" style="text-align:right">--:--:--</div>
+    <div id="dateline"></div>
+    <div style="margin-top:5px;font-size:9px;letter-spacing:2px;color:rgba(0,212,255,.45);text-align:right;font-family:Rajdhani,sans-serif">● ONLINE</div>
+  </div>
+</div>
+
+<div class="arc">
+  <div class="spin-cw"></div>
+  <div class="spin-ccw"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="core"></div>
+</div>
+
+<div class="panel pl">
+  <div class="pt">System Status</div>
+  <div class="sr"><span class="sl">CORE</span><span class="sok">NOMINAL</span></div>
+  <div class="bar"><div class="bfill" style="width:94%"></div></div>
+  <div class="sr"><span class="sl">INFERENCE</span><span class="sv" id="s-ai">ACTIVE</span></div>
+  <div class="bar"><div class="bfill" style="width:88%"></div></div>
+  <div class="sr"><span class="sl">VOICE</span><span class="sok">LIVE</span></div>
+  <div class="bar"><div class="bfill" id="vbar" style="width:100%"></div></div>
+  <div class="sr"><span class="sl">D415 CAMERA</span><span class="sv">ONLINE</span></div>
+  <div class="bar"><div class="bfill" style="width:72%"></div></div>
+  <div class="sr"><span class="sl">PROJECTOR</span><span class="sok">ACTIVE</span></div>
+  <div class="bar"><div class="bfill" style="width:100%"></div></div>
+  <div class="sr" style="margin-top:11px;border-top:1px solid rgba(0,212,255,.1);padding-top:8px">
+    <span class="sl">UPTIME</span><span id="uptime" class="sv">00:00:00</span>
+  </div>
+</div>
+
+<div class="panel pr">
+  <div class="pt">Gesture Commands</div>
+  <div class="gr"><span class="gi">👏👏👏</span><div><div style="color:#c8e8f8">Triple Clap</div><div class="ga">TOGGLE PROJECTOR</div></div></div>
+  <div class="gr"><span class="gi">✋</span><div><div style="color:#c8e8f8">Open Palm Hold</div><div class="ga">PAUSE LISTENING</div></div></div>
+  <div class="gr"><span class="gi">🙌</span><div><div style="color:#c8e8f8">Two-Hand Wave</div><div class="ga">STATUS REPORT</div></div></div>
+  <div class="gr"><span class="gi">👆</span><div><div style="color:#c8e8f8">Point Up</div><div class="ga">VOLUME UP</div></div></div>
+  <div class="gr"><span class="gi">👇</span><div><div style="color:#c8e8f8">Point Down</div><div class="ga">VOLUME DOWN</div></div></div>
+  <div class="gr"><span class="gi">👐</span><div><div style="color:#c8e8f8">Double Clap</div><div class="ga">STATUS REPORT</div></div></div>
+  <div style="margin-top:10px;border-top:1px solid rgba(0,212,255,.1);padding-top:9px;font-size:9px;color:rgba(0,212,255,.4);font-family:Rajdhani,sans-serif;letter-spacing:1px">SAY "JARVIS" TO ACTIVATE VOICE</div>
+</div>
+
+<div class="panel pb">
+  <div id="state">STANDBY</div>
+  <div class="wave" id="wave">
+    <div class="wb" style="height:6px"></div><div class="wb" style="height:14px"></div>
+    <div class="wb" style="height:22px"></div><div class="wb" style="height:18px"></div>
+    <div class="wb" style="height:26px"></div><div class="wb" style="height:20px"></div>
+    <div class="wb" style="height:16px"></div><div class="wb" style="height:22px"></div>
+    <div class="wb" style="height:8px"></div>
+  </div>
+  <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <div id="resp">All systems online. Awaiting your command, sir.<span class="cur"></span></div>
+</div>
+
+<script>
+const start=Date.now();
+function tick(){
+  const n=new Date();
+  document.getElementById('clock').textContent=n.toLocaleTimeString('en-US',{hour12:false});
+  document.getElementById('dateline').textContent=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}).toUpperCase();
+  const e=Math.floor((Date.now()-start)/1000);
+  const h=String(Math.floor(e/3600)).padStart(2,'0');
+  const m=String(Math.floor((e%3600)/60)).padStart(2,'0');
+  const s=String(e%60).padStart(2,'0');
+  document.getElementById('uptime').textContent=`${h}:${m}:${s}`;
+}
+setInterval(tick,1000);tick();
+setInterval(()=>{document.getElementById('vbar').style.width=(65+Math.random()*35)+'%'},450);
+
+function setState(s,txt){
+  const st=document.getElementById('state');
+  const wv=document.getElementById('wave');
+  const dt=document.getElementById('dots');
+  const rp=document.getElementById('resp');
+  wv.classList.remove('on');dt.classList.remove('on');
+  if(s==='idle'){st.textContent='STANDBY';st.style.color='rgba(0,212,255,.65)'}
+  else if(s==='thinking'){st.textContent='PROCESSING';st.style.color='#ff6b35';dt.classList.add('on')}
+  else if(s==='speaking'){st.textContent='RESPONDING';st.style.color='var(--b)';wv.classList.add('on')}
+  else if(s==='listening'){st.textContent='LISTENING';st.style.color='#39ff14';wv.classList.add('on')}
+  if(txt){
+    rp.textContent='';let i=0;
+    const c=document.createElement('span');c.className='cur';
+    const t=()=>{if(i<txt.length){rp.textContent+=txt[i];rp.appendChild(c);i++;setTimeout(t,16+Math.random()*14);}};t();
+  }
+}
+
+async function poll(){
+  try{
+    const r=await fetch('/tmp/jarvis_status.json?'+Date.now(),{cache:'no-store'});
+    if(r.ok){const d=await r.json();setState(d.state||'idle',d.response||d.query||null);}
+  }catch(e){}
+}
+setInterval(poll,500);
+
+const lines=[
+  '> Initializing J.A.R.V.I.S. kernel ...',
+  '> Loading neural interface modules ... OK',
+  '> Ollama inference bridge ... OK',
+  '> Voice recognition subsystem ... OK',
+  '> Intel RealSense D415 depth stream ... OK',
+  '> HDMI projector speaker ... OK',
+  '> USB microphone input ... OK',
+  '> Gesture detection active ... OK',
+  '> All systems nominal.',
+  '> Welcome back, sir.',
+];
+const bt=document.getElementById('btext');
+let bi=0;
+function bootStep(){
+  if(bi<lines.length){bt.innerHTML+=lines[bi]+'<br>';bi++;setTimeout(bootStep,bi<lines.length-2?380:850);}
+  else{setTimeout(()=>{document.getElementById('boot').classList.add('gone');setTimeout(()=>setState('speaking','All systems online. Awaiting your command, sir.'),1000);},1200);}
+}
+setTimeout(bootStep,400);
+</script>
+</body>
+</html>
